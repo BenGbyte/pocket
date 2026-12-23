@@ -1977,9 +1977,10 @@ PY
 sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
 
 # Fester Signaturschlüssel: Nur so kann eine neue APK die installierte App aktualisieren (ohne Löschen).
-# Der Schlüssel kommt aus dem GitHub-Secret GELD_KEYSTORE (Base64-Text).
-if [ -n "$GELD_KEYSTORE" ]; then
-  echo "$GELD_KEYSTORE" | tr -d ' \r\n' | base64 -d > android/app/geld.keystore
+# Der Schlüssel kommt aus dem GitHub-Secret POCKET_KEYSTORE (Base64-Text). GELD_KEYSTORE ist der alte Name dafür.
+POCKET_KEYSTORE=${POCKET_KEYSTORE:-$GELD_KEYSTORE}
+if [ -n "$POCKET_KEYSTORE" ]; then
+  echo "$POCKET_KEYSTORE" | tr -d ' \r\n' | base64 -d > android/app/geld.keystore
   cat >> android/app/build.gradle <<'GRADLE'
 
 android {
@@ -1997,9 +1998,9 @@ android {
     }
 }
 GRADLE
-  echo "Signatur: fester Schlüssel aus dem Secret GELD_KEYSTORE"
+  echo "Signatur: fester Schlüssel aus dem Secret POCKET_KEYSTORE"
 else
-  echo "::warning::Secret GELD_KEYSTORE fehlt – die APK bekommt einen zufälligen Schlüssel und kann die installierte App nicht aktualisieren."
+  echo "::warning::Secret POCKET_KEYSTORE fehlt – die APK bekommt einen zufälligen Schlüssel und kann die installierte App nicht aktualisieren."
 fi
 
 # Versionsnummer steigt mit jedem Build, damit Android die neue APK als Update erkennt
@@ -2012,10 +2013,10 @@ sed -i -E "s/versionCode [0-9]+/versionCode $VC/; s/versionName \"[^\"]*\"/versi
 npx cap sync android
 cd android
 chmod +x gradlew
-if [ -n "$GELD_KEYSTORE" ]; then ./gradlew assembleRelease; else ./gradlew assembleDebug; fi
+if [ -n "$POCKET_KEYSTORE" ]; then ./gradlew assembleRelease; else ./gradlew assembleDebug; fi
 cd ..
 mkdir -p out
-if [ -n "$GELD_KEYSTORE" ]; then
+if [ -n "$POCKET_KEYSTORE" ]; then
   cp android/app/build/outputs/apk/release/app-release.apk out/geld-app.apk
 else
   cp android/app/build/outputs/apk/debug/app-debug.apk out/geld-app.apk

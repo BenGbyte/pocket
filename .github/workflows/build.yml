@@ -1,5 +1,5 @@
 # Baut die Android-App und stellt sie unter „Releases“ bereit.
-# Mit dem Secret GELD_KEYSTORE baut dieses Repository selbst. Solange es fehlt, wird die fertige, richtig signierte APK aus „geld-app“ übernommen.
+# Mit dem Secret POCKET_KEYSTORE baut dieses Repository selbst. Solange es fehlt, wird die fertige, richtig signierte APK aus „geld-app“ übernommen.
 name: App bauen
 on:
   workflow_dispatch:
@@ -20,7 +20,7 @@ jobs:
       - name: Ist der Schlüssel da?
         id: key
         env:
-          K: ${{ secrets.GELD_KEYSTORE }}
+          K: ${{ secrets.POCKET_KEYSTORE || secrets.GELD_KEYSTORE }}
         run: |
           if [ -n "$K" ]; then echo "da=1" >> "$GITHUB_OUTPUT"; echo "Schlüssel gefunden: Dieses Repository baut selbst." >> "$GITHUB_STEP_SUMMARY"
           else echo "da=0" >> "$GITHUB_OUTPUT"; echo "Noch kein Schlüssel: Die fertige APK wird aus geld-app übernommen. geld-app noch nicht löschen." >> "$GITHUB_STEP_SUMMARY"; fi
@@ -46,7 +46,7 @@ jobs:
       - name: APKs bauen
         if: steps.key.outputs.da == '1'
         env:
-          GELD_KEYSTORE: ${{ secrets.GELD_KEYSTORE }}
+          POCKET_KEYSTORE: ${{ secrets.POCKET_KEYSTORE || secrets.GELD_KEYSTORE }}
         run: |
           # Die Nummer muss über allen APKs aus geld-app liegen, sonst lehnt Android das Update ab
           export GELD_NR=$((GITHUB_RUN_NUMBER + 200))
@@ -94,7 +94,7 @@ jobs:
           for f in apk/*.apk; do
             [ -f "$f" ] || continue
             if "$AS" verify --print-certs "$f" | grep -i 'certificate SHA-256' | grep -qi "$ZERT"; then echo "$f: richtig signiert"
-            else echo "::error::$f ist nicht mit dem App-Schlüssel signiert (stimmt das Secret GELD_KEYSTORE?). Es wird nichts veröffentlicht."; exit 1; fi
+            else echo "::error::$f ist nicht mit dem App-Schlüssel signiert (stimmt das Secret POCKET_KEYSTORE?). Es wird nichts veröffentlicht."; exit 1; fi
           done
       - name: Als Download bereitstellen (Releases)
         env:
