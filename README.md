@@ -4,3 +4,7 @@ Haushaltsbuch mit Tierchen, für Android und den Browser. Alle Daten bleiben auf
 
 - **Browser und iPhone:** https://bengbyte.github.io/pocket/
 - **Android:** `Pocket.apk` unter [Releases](../../releases/latest) herunterladen und installieren
+
+## Entwicklung
+
+`index.html` ist die ganze App, `beta.html` die aktuelle Beta. Bei jedem Hochladen auf `main` stellt [App bauen](.github/workflows/build.yml) die passende APK unter Releases bereit. Dafür braucht das Repository das Secret `GELD_KEYSTORE` (den App-Schlüssel).
