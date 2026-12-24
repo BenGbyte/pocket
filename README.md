@@ -7,4 +7,4 @@ Haushaltsbuch mit Tierchen, für Android und den Browser. Alle Daten bleiben auf
 
 ## Entwicklung
 
-`index.html` ist die ganze App, `beta.html` die aktuelle Beta. Bei jedem Hochladen auf `main` stellt [App bauen](.github/workflows/build.yml) die passende APK unter Releases bereit. Dafür braucht das Repository das Secret `POCKET_KEYSTORE` (den App-Schlüssel).
+`index.html` ist die ganze App, `beta.html` die aktuelle Beta. In `sprachen/` liegen die Sprachpakete, die man in den Einstellungen herunterladen kann. Bei jedem Hochladen auf `main` stellt [App bauen](.github/workflows/build.yml) die passende APK unter Releases bereit. Dafür braucht das Repository das Secret `POCKET_KEYSTORE` (den App-Schlüssel).
