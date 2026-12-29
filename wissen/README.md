@@ -1,4 +1,4 @@
-<!-- erklaertext-geprueft-fuer-appv: 67 -->
+<!-- erklaertext-geprueft-fuer-appv: 68 -->
 # Wissenspaket: Apps bauen und über GitHub ausliefern
 
 Für jeden Claude, der hier oder an einer ähnlichen App arbeitet. Vorbild für alles ist **Pocket**, die App in diesem Repository. „Der Besitzer“ ist der Auftraggeber, dem das Repository gehört.
