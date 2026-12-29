@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    # Reine Textänderungen brauchen keine neue APK
+    paths-ignore: ['**.md', 'wissen/**', '.github/workflows/wissen.yml']
 permissions:
   contents: write
 concurrency:

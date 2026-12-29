@@ -1,0 +1,31 @@
+# Hält wissen/STAND.md und wissen/auszuege/ aktuell, sobald sich die App oder ihr Bau ändert.
+name: Wissenspaket auffrischen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: wissen
+jobs:
+  auffrischen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Auffrischen und bei Änderungen speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Kommt währenddessen ein neuer Stand dazu, noch einmal von diesem aus
+          for i in 1 2 3; do
+            python3 wissen/auffrischen.py
+            git add wissen/STAND.md wissen/auszuege
+            if git diff --cached --quiet; then echo "Alles aktuell"; exit 0; fi
+            git commit -qm "Wissenspaket aufgefrischt [skip ci]"
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch -q origin main; git reset -q --hard origin/main
+          done
+          exit 1
