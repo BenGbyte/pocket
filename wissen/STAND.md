@@ -6,12 +6,12 @@ Automatisch aus dem Code erzeugt, bitte nicht von Hand ändern. Erklärungen: [R
 |---|---|
 | Vollversion | 1.3.1 |
 | `APPV` | 67 |
-| Nächste freie `APPV` | 68 |
+| Nächste freie `APPV` | 69 |
 | `NATV` / `NAT` | 27 / 27 |
-| Beta | 1.3 Beta 2, `APPV` 65, überholt, wird übergangen |
-| Cache in `sw.js` | `pocket-v46` + Ordnername |
+| Beta | 1.4 Beta 1, `APPV` 68, **aktiv** |
+| Cache in `sw.js` | `pocket-v47` + Ordnername |
 | Paketkennung | `de.geld.app` |
 | Sprachpakete | es, fr, it, pl, tr |
-| Erklärtext geprüft für `APPV` | 67 |
+| Erklärtext geprüft für `APPV` | 68 |
 
 Keine Unstimmigkeiten gefunden.
